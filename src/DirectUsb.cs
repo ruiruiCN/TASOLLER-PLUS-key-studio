@@ -63,13 +63,20 @@ namespace Tslp {
         }
         return readyIn&&readyOut;
     }
+    internal static int OpenError(int windowsError) {
+        switch(windowsError) {
+            case 5: return 20; // ERROR_ACCESS_DENIED
+            case 32: return 21; // ERROR_SHARING_VIOLATION
+            default: return 16;
+        }
+    }
     public static int Run() {
         int result=15;
         foreach(string path in Paths()){
             using(var file=CreateFileW(path,0xC0000000,3,IntPtr.Zero,3,0x40000080,IntPtr.Zero)){
-                if(file.IsInvalid){result=16;continue;}
+                if(file.IsInvalid){result=OpenError(Marshal.GetLastWin32Error());continue;}
                 IntPtr h;
-                if(!WinUsb_Initialize(file,out h)){result=16;continue;}
+                if(!WinUsb_Initialize(file,out h)){result=OpenError(Marshal.GetLastWin32Error());continue;}
                 try {
                     if(!CheckPipes(h)){result=17;continue;}
                     uint ms=240;

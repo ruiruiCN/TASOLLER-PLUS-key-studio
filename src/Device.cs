@@ -29,6 +29,8 @@ namespace Tslp {
             case 17:return "手台接口或数据格式不匹配。请确认设备为 TASOLLER Plus 且处于 WinUSB 模式。";
             case 18:return "灯光写入失败，已停止映射。请检查 USB 线并重新连接。";
             case 19:return "手台读数中断，已停止映射。请检查 USB 线并重新连接。";
+            case 20:return "Windows 拒绝访问手台（错误 5）。请退出 TASOLLER Options 等程序，检查设备权限后重连。";
+            case 21:return "手台被占用（错误 32）。请退出 TASOLLER Options 等程序后重连。";
             case 0:return "手台连接中断，已停止映射。请重新连接。";
             default:return "设备进程已退出（"+code+"），请重新连接。";
         }

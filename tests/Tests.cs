@@ -197,6 +197,10 @@ class Tests {
  static int Run(string[] args){
     if(args.Length==1 && args[0]=="--device")return Device.Run();
     Mapping();Colors();Layouts();AllCounts();Storage();
+    Assert(Device.Explain(DirectUsb.OpenError(5)).Contains("错误 5"),"access denied message");
+    Assert(Device.Explain(DirectUsb.OpenError(32)).Contains("错误 32"),"sharing violation message");
+    Assert(DirectUsb.OpenError(999)==16,"unknown WinUSB error");
+    Console.WriteLine("PASS device access and sharing error messages");
     if(args.Length>0){
         using(var engine=new Engine(Path.GetFullPath(args[0]),new Profile(),new Fake())) {
             for(int i=0;i<2;i++){
