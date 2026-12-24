@@ -5,7 +5,7 @@ Set-StrictMode -Version Latest
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $utf8 = [Text.UTF8Encoding]::new($true)
-$zipText = [Text.UTF8Encoding]::new($false)
+$checksumText = [Text.UTF8Encoding]::new($false)
 $versionText = [IO.File]::ReadAllText("$PSScriptRoot\VERSION").Trim()
 if ($Tag -and $Tag -cne "v$versionText") { throw "Tag mismatch. Expected v$versionText" }
 function Write-TslpDocument([string]$FilePath,[string]$Value) {
@@ -55,14 +55,16 @@ try {
     [IO.File]::Copy("$PSScriptRoot\LICENSE",(Join-Path $folder 'LICENSE.txt'))
     $files = @('TslpStudio.exe','先读我.txt','使用说明.html','测试反馈.txt','LICENSE.txt')
     $staged = Join-Path $stage "$name.zip"
-    $archive = [IO.Compression.ZipFile]::Open($staged,[IO.Compression.ZipArchiveMode]::Create,$zipText)
+    # .NET Framework sets the ZIP UTF-8 flag for Encoding.UTF8, but not a custom no-BOM instance.
+    $archive = [IO.Compression.ZipFile]::Open($staged,[IO.Compression.ZipArchiveMode]::Create,[Text.Encoding]::UTF8)
     try {
         foreach ($file in $files) {
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,(Join-Path $folder $file),"$name/$file",[IO.Compression.CompressionLevel]::Optimal)
         }
     } finally { $archive.Dispose() }
     $unpack = Join-Path $stage 'unpack'
-    [IO.Compression.ZipFile]::ExtractToDirectory($staged,$unpack,$zipText)
+    # Read unmarked paths as ASCII so a missing UTF-8 flag makes verification fail, even on a Chinese PC.
+    [IO.Compression.ZipFile]::ExtractToDirectory($staged,$unpack,[Text.Encoding]::ASCII)
     if (@(Get-ChildItem -LiteralPath $unpack -File -Recurse -Force).Count -ne $files.Count) { throw 'Unexpected ZIP file count' }
     foreach ($file in $files) {
         $original = (Get-FileHash -LiteralPath (Join-Path $folder $file) -Algorithm SHA256).Hash
@@ -73,7 +75,7 @@ try {
     [IO.File]::Copy($staged,$outFile,$true)
     $hash = (Get-FileHash -LiteralPath $outFile -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($hash -ne (Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash) { throw 'ZIP copy mismatch' }
-    [IO.File]::WriteAllText("$dist\SHA256SUMS.txt","$hash  $name.zip"+[Environment]::NewLine,$zipText)
+    [IO.File]::WriteAllText("$dist\SHA256SUMS.txt","$hash  $name.zip"+[Environment]::NewLine,$checksumText)
     Write-Host "Verified $outFile ($($files.Count) files, $($images.Count) offline screenshots)"
     Write-Host "SHA256 $hash"
 } finally { Pop-Location }
