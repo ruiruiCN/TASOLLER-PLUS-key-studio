@@ -1,0 +1,18 @@
+name: 功能建议
+description: 希望增加的手台设置、键位布局或使用方式
+title: "[建议] "
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 可以说明游戏、键数和目前的操作步骤。请隐去个人信息。
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 你希望怎样操作
+      description: 如能提供分区或键位示例，会更容易验证。
+    validations:
+      required: true

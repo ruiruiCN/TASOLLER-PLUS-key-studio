@@ -1,0 +1,49 @@
+name: 反馈手台或游戏问题
+description: 连接、灯光、触摸、键位、方案保存或游戏内输入异常
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开显示。请勿提供账号、设备序列号、本机目录、完整配置库或整个桌面的截图。
+  - type: input
+    id: version
+    attributes:
+      label: 程序版本与 Windows 版本
+      description: 程序版本可在主界面顶部或「帮助」中查看。
+      placeholder: v2.0.0-beta.1 / Windows 11
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 手台与连接状态
+      placeholder: TASOLLER PLUS，WinUSB，直连，已连接约 1000 Hz
+  - type: input
+    id: layout
+    attributes:
+      label: 分区、键位与手感设置
+      placeholder: 5K，3/3/4/3/3，D F 空格 J K，阈值 10，防连触 22 ms，防蹭开启
+  - type: dropdown
+    id: place
+    attributes:
+      label: 在哪里可以复现
+      options:
+        - 自检窗口中也能复现
+        - 仅在游戏中出现
+        - 连接、界面或方案问题
+        - 还没确定
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤与结果
+      description: 游戏内问题请补充游戏名称、版本、映射范围和复现频率。
+      placeholder: |
+        1. 选择默认 5K，点击按键自检。
+        2. 同时按第 4、5 格后松开。
+        预期 F 增加一次。
+        实际发生了什么？
+    validations:
+      required: true

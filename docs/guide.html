@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>TASOLLER PLUS key studio<!--release-version--> · 玩家使用说明</title>
+<style>
+:root{color-scheme:dark;--bg:#10141d;--box:#191f2c;--border:#364255;--accent:#67e8f9;--muted:#bfcbdb;--text:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}main,header,footer{width:min(1020px,91%);margin:0 auto}header{padding:54px 0 22px}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650}svg{width:28px;height:28px;fill:var(--accent)}
+.tag,small,figcaption{color:var(--muted);font-size:14px;font-weight:400}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(29px,5vw,46px);line-height:1.35;margin:22px 0 10px}header>p{color:var(--muted);max-width:790px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px}a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+section{border-top:1px solid var(--border);padding:34px 0 40px;scroll-margin-top:12px}h2{font-size:25px;line-height:1.5;margin-bottom:18px}h2 span{font-size:16px;margin-right:14px;color:var(--accent);font-family:Consolas,monospace}h3{font-size:18px;margin:18px 0 8px}p+p{margin-top:12px}ul,ol{margin:6px 0 14px;padding-left:1.45em}li+li{margin-top:9px}li::marker{color:var(--accent);font-weight:700}strong{color:var(--text)}code,kbd{font-family:Consolas,"Microsoft YaHei UI",monospace;background:#29374a;border-radius:4px;padding:2px 6px;color:var(--text);overflow-wrap:anywhere}kbd{font-weight:700}aside{background:#14333c;padding:14px 20px;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;margin:18px 0 0}
+img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:12px}figcaption{line-height:1.55;margin-top:9px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 30px;align-items:start}.wide{grid-template-columns:1.15fr 1fr}.topspace{margin-top:24px}.shot{max-width:796px;margin:18px auto 0}.title{color:var(--accent)}.table{overflow:auto;margin:14px 0}table{border-spacing:0;border-collapse:collapse;width:100%;font-size:15px;text-align:left}th,td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}thead{background:var(--box)}.table th:first-child{white-space:nowrap}details{border-bottom:1px solid var(--border);padding:12px 0}summary{font-weight:600;cursor:pointer;color:var(--accent)}details p{margin:10px 0 4px;color:var(--muted)}footer{border-top:1px solid var(--border);padding:24px 0 50px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+@media(max-width:760px){.grid,.wide{grid-template-columns:1fr}header{padding-top:28px}h2{font-size:22px}section{padding:26px 0}th,td{padding:8px;font-size:14px}.tag{font-size:12px}.brand{flex-wrap:wrap}}
+@media print{:root{color-scheme:light;--bg:white;--box:#eef4f6;--text:#12243b;--muted:#3d4b5c;--border:#c6d0db;--accent:#015964}body{font-size:10pt}nav,footer a{display:none}section{padding:18px 0}code,kbd,aside{background:#eef4f6}figure,li,tr,aside{break-inside:avoid}h2,h3{break-after:avoid}img{max-height:105mm;object-fit:contain}details:not([open])>*:not(summary){display:block!important}}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="brand"><svg viewBox="0 0 37 37" aria-hidden="true"><path d="M0 11h5v15h-5z M8 5h5v27h-5z M16 0h5v37h-5z M24 5h5v27h-5z M32 11h5v15h-5z"/></svg><span>TASOLLER <span class="title">PLUS</span> key studio</span><span class="tag">Windows<!--release-version--></span></div>
+<h1>把手台设成你习惯的键盘</h1>
+<p>在 16 格滑条上划分 1 到 16 个按键区。每个区都能设置一个键、一种常亮色和一种按下色。可以为不同游戏和键数分别保存方案。</p>
+<nav aria-label="目录"><a href="#start">连接与试灯</a><a href="#library">方案与键数</a><a href="#layout">分区与改键</a><a href="#color">灯光</a><a href="#play">自检与游戏</a><a href="#tune">手感调节</a><a href="#qa">排障与反馈</a></nav>
+</header>
+<main>
+<section id="start">
+<h2><span>01</span>先连手台，再试灯</h2>
+<div class="grid wide">
+<figure><img src="images/window.png" alt="主界面左上方依次为我的方案、5K 和自定义分区，右上角显示连接状态，右下角为启动映射。" /><figcaption>图为连接前的默认 5K。上方是手台的 16 格，下面是每个区的键位、常亮色和按下色。连接后即可启动映射。</figcaption></figure>
+<div><ol>
+<li>使用 Windows 10 或 11，需 .NET Framework 4.8 和可用的 WinUSB 接口。<strong>解压全部文件</strong>，不要直接在压缩包中运行。</li>
+<li>将 TASOLLER Plus 设为 <strong>WinUSB 模式</strong>，接好 USB 数据线，先关闭可能占用手台的工具和游戏。</li>
+<li>双击 <code>TslpStudio.exe</code>。看到右上角的「已连接 · WinUSB」就可以试按。玩家版不需要任何游戏文件或额外的手台 DLL。</li>
+<li>逐区轻点。默认整区变白，松手恢复。按住屏幕上的色带也能试灯。程序启动时处于<strong>仅试灯</strong>状态。</li>
+</ol></div></div>
+<aside>启动映射后，默认会向当前前台窗口发送按键。需要打字或切换聊天窗口时，先按 <kbd>F8</kbd>，也可点「停止映射」。要让其他程序接管手台，请点「断开设备」或关闭本程序。</aside>
+</section>
+<section id="library">
+<h2><span>02</span>起个名字，选好键数</h2>
+<div class="grid"><div>
+<h3>同一个游戏有多种键数</h3>
+<p>点击主界面左上角的<strong>「我的方案」或铅笔图标</strong>，输入名称并保存。点旁边的 <strong>5K</strong> 选择键数。每个名称下的各个键数独立保存。</p>
+<p>例如先把 5K 改名为「节奏练习」，再选择 8K。第一次选择会新建同名的 8K 方案，沿用之前的映射范围、亮度和手感设置。再次选 5K 时，原来的分区、键位、阈值和配色都会回来。改名只影响当前这套方案。</p>
+</div><figure><img src="images/counts.png" alt="切换键数窗口，1K 至 16K 的按钮按四列排列，下方显示预设键位和分区。" /><figcaption>移动鼠标查看初始布局。点「已保存」恢复之前的设置，点「新建」创建新键数。</figcaption></figure></div>
+<div class="grid topspace"><figure><img src="images/create.png" alt="方案库的新建方案对话框，可以填写名称并选择 6K 等键数。" /></figure>
+<div><h3>不同游戏或不同手感</h3>
+<p>点<strong>「方案库 → 新建方案」</strong>，输入新名称并选键数。想在现有方案上修改，可选「复制当前」。点库里的任意一行即可切换。修改键位、键数或分区前请先停止映射。</p>
+<p>「导出当前」保存单套 XML，去掉本机游戏路径。导入后默认全局，点启动前可重新指定目标。重名的同键数方案会加编号。</p></div></div>
+<details class="topspace"><summary>查看改名和方案库的操作界面</summary><div class="grid topspace"><figure><img src="images/rename.png" alt="重命名方案时输入节奏练习，点保存名称。" /><figcaption>名称最多 32 个字符。同名方案可以有不同键数。</figcaption></figure><figure><img src="images/library.png" alt="方案库顶部有新建方案、复制当前、重命名、导入和导出当前，下方列出各键数的独立方案。" /><figcaption>「重置当前」只恢复选中方案的初始设置。「删除当前」会移除这一套，库里会至少保留一套。</figcaption></figure></div></details>
+<p class="topspace"><strong>本机保存</strong>　配置自动保存到 <code>%LOCALAPPDATA%\TslpStudio\profiles.xml</code>。启动时会恢复上次所选方案。第一次运行如发现旧版 5K 配置，会尝试复制。换电脑时请用「导出当前」分享方案。</p>
+</section>
+<section id="layout">
+<h2><span>03</span>分配 16 格，绑定按键</h2>
+<p>点「自定义分区」。拖动白色分界线、点左右箭头或直接填写格数。每区至少 1 格，合计 16 格才能应用。有效布局会实时显示在手台上。按「应用分区」保存，按 <kbd>Esc</kbd> 还原。1K 占满整条滑条，16K 固定每键一格。</p>
+<figure class="shot"><img src="images/partition.png" alt="自定义分区中的 16 个色块和四条分界线，默认五个数字依次为 3、3、4、3、3。" /><figcaption>中间区想再宽一点，可以试试 2、2、6、3、3。按键和灯色仍按从左到右的分区编号排列。</figcaption></figure>
+<h3>常用初始布局</h3>
+<div class="table"><table><thead><tr><th>模式</th><th>从左到右的格数</th><th>初始键位</th></tr></thead><tbody>
+<tr><th>3K</th><td>5 / 6 / 5</td><td>F　空格　J</td></tr>
+<tr><th>4K</th><td>4 / 4 / 4 / 4</td><td>D　F　J　K</td></tr>
+<tr><th>5K</th><td>3 / 3 / 4 / 3 / 3</td><td>D　F　空格　J　K</td></tr>
+<tr><th>6K</th><td>3 / 2 / 3 / 3 / 2 / 3</td><td>S　D　F　J　K　L</td></tr>
+<tr><th>7K</th><td>2 / 3 / 2 / 2 / 2 / 3 / 2</td><td>S　D　F　空格　J　K　L</td></tr>
+<tr><th>8K</th><td>每区 2 格</td><td>A　S　D　F　J　K　L　分号</td></tr>
+<tr><th>16K</th><td>每区 1 格</td><td>Q W E R A S D F U I O P J K L 分号</td></tr>
+</tbody></table></div>
+<p>这些是工具提供的起始键位。点击键名，再按想要的单键。支持字母、主键盘数字、空格、方向键和常见标点。选到已用的键时两个区会互换。按 <kbd>Esc</kbd> 取消。请核对游戏内的按键顺序。</p>
+<details><summary>查看 8K 和 16K 的主界面</summary><div class="grid topspace"><figure><img src="images/eight.png" alt="八个分区各两格，对应八个不同键。" /><figcaption>8K　每键两格</figcaption></figure><figure><img src="images/layout16.png" alt="16 个独立键位，全部可单独调整颜色。" /><figcaption>16K　每键一格</figcaption></figure></div></details>
+</section>
+<section id="color">
+<h2><span>04</span>设置按下前后的灯光</h2>
+<div class="grid"><figure><img src="images/picker.png" alt="调色窗口包含预设色、十六进制输入框、红绿蓝滑块和应用到全部分区的复选框。" /></figure>
+<div><ul>
+<li>在「常亮色」或「按下色」一行点色块，可以选预设、拖动 RGB 滑块，或粘贴六位色值，例如 <code>#12EFAB</code>。</li>
+<li>调整时手台会实时预览。点「应用」保留颜色，点「取消」还原。勾选「应用到全部」只会统一正在编辑的这一排。</li>
+<li>黑色表示熄灯。将「灯光亮度」调到 0 可关闭滑条灯光。按下色与常亮色相同，则不会看到变色。</li>
+<li>同区按住会持续显示按下色。短点结束后灯光保留约 55 毫秒，便于看清。侧灯和空中感应不在此版本的控制范围内。</li>
+</ul></div></div>
+</section>
+<section id="play">
+<h2><span>05</span>先自检，再进游戏</h2>
+<div class="grid"><div><p>点「按键自检」，保持自检窗口在前台。用手台测试，避免同时操作实体键盘。以默认 5K 为例。</p>
+<ul><li>同时按第 1、2 格，D 应只增加一次。按第 4、5 格，F 应只增加一次。</li><li>在第 7–10 格内换手，空格保持按下，整区完全离开后才松开。</li><li>用两根手指按相隔较远的两个区，应出现两个键。按「清零」可重测。</li></ul></div>
+<figure><img src="images/keytest.png" alt="五个自检计数都显示一次，最近一次事件为 K 松开。" /><figcaption>自检窗口显示 Windows 送达本窗口的键盘事件。退出自检后会停止输出。</figcaption></figure></div>
+<h3>选择输出范围</h3>
+<p>在游戏里选对应键数的谱面，把各轨设为工具中从左到右的按键。例如玩 KALPA 的 5K 模式时，用默认布局就将五轨依次绑定到 <kbd>D</kbd>、<kbd>F</kbd>、<kbd>空格</kbd>、<kbd>J</kbd>、<kbd>K</kbd>。先用一首熟悉的低难度曲目验证点按、双押和长按。其他游戏也按同样方式进行键位匹配。</p>
+<p><strong>全局键盘</strong>　点「启动映射」即可使用，游戏可以稍后再开。输入会送到当前前台窗口。</p>
+<p><strong>仅指定游戏</strong>　在「输入设置」中选游戏实际运行的 EXE 并应用。只能在该游戏位于前台时输出。切出时松键，切回后抬手再按。选到启动器可能导致一直等待游戏窗口。</p>
+<aside>停止映射请按 <kbd>F8</kbd>。快捷键冲突时，请返回主窗口点「停止映射」。游戏能否接收模拟输入取决于游戏本身，请遵守相应的设备与输入规则。</aside>
+</section>
+<section id="tune">
+<h2><span>06</span>调手感，减少误触与漏键</h2>
+<div class="grid"><div>
+<p><strong>触发阈值</strong>　默认 10，越低越灵敏。轻按没反应就调低，无意触碰也触发就调高。主界面显示当前压力。</p>
+<p><strong>防连触</strong>　默认 22 毫秒。按下立即发键，连续离开 22 毫秒且从首次按下起满 44 毫秒后松键。极短时间内再次触碰会合并。快速连打漏键时可先试 8–15 毫秒。设为 0 可关闭时间过滤。</p>
+<p><strong>边界防蹭</strong>　相邻触点只在分界处相连时，会优先保留主触点。要在交界处双押可关闭。单格区保留独立响应。同一区多指仍只发一个键。</p>
+<p><strong>方向</strong>　触摸和灯光可分别左右翻转。先用最左格与最右格核对方向。</p></div>
+<figure><img src="images/options.png" alt="输入设置界面，包括仅在指定游戏时映射、防连触、边界防蹭和左右翻转选项。" /><figcaption>图中为自定义示例。新方案默认全局输出，防连触为 22 毫秒。</figcaption></figure></div>
+</section>
+<section id="qa">
+<h2><span>07</span>遇到问题时</h2>
+<details open><summary>右上角未连接或灯光没有反应</summary><p>检查是否为 TASOLLER Plus 的 WinUSB 模式、USB 数据线能否传输数据、是否有旧版工具或其他程序占用设备。检查亮度后点「连接设备」。拔线后映射会停止，重连后需要重新启动映射。</p></details>
+<details open><summary>自检正确，但游戏没反应</summary><p>确认游戏模式、按键绑定、目标程序路径、前台窗口和英文输入状态。建议双方均用普通用户权限运行。若只有某款游戏收不到输入，请记录游戏名称与版本。本次验证覆盖手台和 Windows 测试窗口，尚未逐款游戏验证。</p></details>
+<details open><summary>按键或方案按钮变灰</summary><p>请先结束自检或停止映射，再改键、分区或切换方案。没有手台也可以配置方案，连接后才能自检和映射。</p></details>
+<details open><summary>任务管理器看到两个同名进程</summary><p>一个负责界面和键盘，另一个负责手台。点「断开设备」可释放手台。连接旁的 Hz 是收到数据的频率，不代表游戏端延迟。</p></details>
+<details open><summary>怎样换电脑或移除程序</summary><p>换电脑前，用「方案库 → 导出当前」逐一保存想保留的方案，到另一台电脑导入。若要移除程序，先退出，再删除解压的文件夹。个人设置仍保留在 <code>%LOCALAPPDATA%\TslpStudio</code>，只在确定已经备份且不再需要时才清理。旧版的 <code>Tslp5K</code> 目录不受影响。</p></details>
+<details open><summary>如何反馈</summary><p>复制同目录的「测试反馈.txt」，填写版本、键数、分区、复现步骤和自检结果，通过项目的 GitHub Issues 提交，或直接发给提供测试包的人。请避免提供个人路径、账号或整张桌面截图。反馈不会自动发送。</p></details>
+</section>
+</main><footer><span>TASOLLER PLUS key studio<!--release-version-->　·　非官方玩家工具　·　离线说明</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>
